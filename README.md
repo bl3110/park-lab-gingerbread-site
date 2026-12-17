@@ -1,6 +1,8 @@
 # park-lab-gingerbread-site
 
-Site for our Park Lab/Neurology team's gingerbread competition entry: Santa's brain, built in gingerbread (CUIMC Gingerbread Competition 2026). The working title is **Brainstorming for Christmas**. Visitors reach the site by scanning a QR code at the display, so it is designed phone first.
+Site for our Park Lab/Neurology team's gingerbread competition entry: Santa's brain, built in gingerbread (CUIMC Gingerbread Competition 2026). The title is **Brainstorming for Christmas**. Visitors reach the site by scanning a QR code at the display, so it is designed phone first.
+
+Live at https://bl3110.github.io/park-lab-gingerbread-site/
 
 The site has three parts on one page:
 
@@ -8,11 +10,9 @@ The site has three parts on one page:
 - **Notebook:** the build, as dated entries with photos and a "note to self".
 - **Brain:** a drawing of Santa's brain. Tap a part to see what it does and what we built there.
 
-**To fill it in and launch it, follow [CHECKLIST.md](CHECKLIST.md).**
-
 ## How it's built
 
-A plain static site: HTML, CSS and JavaScript, with no build step and nothing to install. GitHub Pages serves the files as they are.
+A plain static site: HTML, CSS and JavaScript, with no build step and nothing to install. GitHub Pages serves the files as they are, from the `main` branch.
 
 ```
 index.html             the page
@@ -25,17 +25,8 @@ images/brain/          photos of each part of the brain
 tools/check-content.js lists what's still left to fill in
 ```
 
-## Preview
-
-Open `index.html` in a browser. To check what's left to fill in:
+To check what's left to fill in:
 
 ```
 node tools/check-content.js
 ```
-
-## Publish
-
-GitHub Pages, deployed from the `main` branch, root folder. See step 5 of [CHECKLIST.md](CHECKLIST.md).
-Live address once enabled: https://bl3110.github.io/park-lab-gingerbread-site/
-
-The original design mockups are in the team's design canvas, "Food for Thought: Website Mockups" (the earlier working title). The canvas doesn't show the Brain section, which was added later.

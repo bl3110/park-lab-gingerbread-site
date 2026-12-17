@@ -3,7 +3,6 @@
  *  SITE CONTENT: names, roles, photos, notebook entries and the brain
  * ==========================================================================
  *  This is the only file you need to edit to fill in the site.
- *  Step-by-step help: CHECKLIST.md in the main folder.
  *
  *  A few rules, because this file is JavaScript:
  *   - Text goes between double quotes: "like this". Apostrophes are fine
@@ -22,7 +21,8 @@ window.SITE_CONTENT = {
 
   // ---- The basics ---------------------------------------------------------
   site: {
-    // Working title. If it changes, also change it in index.html (see CHECKLIST.md, step 1)
+    // If the title changes, also change credits.recipe.title below, and the
+    // <title> and og:title lines near the top of index.html
     title: "Brainstorming for Christmas",
     team: "Park Lab",
     description: "Santa's brain in gingerbread, by Park Lab and friends from the Department of Neurology, Columbia University Irving Medical Center.",
