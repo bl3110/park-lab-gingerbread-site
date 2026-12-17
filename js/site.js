@@ -148,20 +148,12 @@
   fillText('nbHeading', NB.heading);
   fillText('brHeading', BR.heading);
   fillText('brIntro', BR.intro);
+  fillText('brHint', BR.hint);
   if (SITE.title) document.title = SITE.title + (SITE.team ? ' · ' + SITE.team : '');
 
   // ---------------------------------------------------------------------------
   // The rolling names
   // ---------------------------------------------------------------------------
-
-  function withBreaks(lines) {
-    var out = [];
-    (lines || []).forEach(function (t, i) {
-      if (i) out.push(el('br'));
-      out.push(String(t));
-    });
-    return out;
-  }
 
   function buildRoll() {
     var kids = [];
@@ -170,7 +162,10 @@
     if (CR.blurb) kids.push(el('p', { class: 'roll__blurb', text: CR.blurb }));
 
     (CR.groups || []).filter(Boolean).forEach(function (g) {
-      if (g.heading) kids.push(el('h2', { class: 'roll__heading', text: g.heading }));
+      // A heading like "Icing / Set Decoration" only wraps after a slash
+      if (g.heading) kids.push(el('h2', { class: 'roll__heading' }, String(g.heading).split(' / ').map(function (part, i, all) {
+        return el('span', { class: 'roll__heading-part', text: part + (i < all.length - 1 ? ' /' : '') });
+      }).reduce(function (out, span, i) { if (i) out.push(' '); out.push(span); return out; }, [])));
       kids.push(el('ul', { class: 'roll__people' }, (g.people || []).filter(Boolean).map(function (p) {
         // roles: ["One", "Two"] for several, or role: "One" for a single one
         var roles = [].concat(p.roles || p.role || []);
@@ -187,7 +182,9 @@
     }
 
     if (CR.affiliation && CR.affiliation.length) {
-      kids.push(el('p', { class: 'roll__affil' }, withBreaks(CR.affiliation)));
+      kids.push(el('p', { class: 'roll__affil' }, CR.affiliation.map(function (t) {
+        return el('span', { class: 'roll__affil-line', text: t });
+      })));
     }
 
     var rc = CR.recipe;
@@ -214,8 +211,8 @@
   // Auto-roll state (shared by the slideshow and the roll)
   //   rolling: the page scrolls itself and photos advance
   //   manual:  the visitor took over, or the roll reached the end; photos still
-  //            advance; Play resumes the roll, and so does leaving the page
-  //            alone for RESUME seconds while still in the credits
+  //            advance, so the button still shows Pause. Leaving the page alone
+  //            for RESUME seconds while still in the credits resumes the roll
   //   paused:  the visitor pressed Pause; nothing moves until Play
   // ---------------------------------------------------------------------------
 
@@ -225,9 +222,10 @@
   function setMode(m) {
     R.mode = m;
     if (m !== 'manual') { clearTimeout(R.idle); R.idle = 0; }
-    var rolling = m === 'rolling';
-    toggleBtn.classList.toggle('is-paused', !rolling);
-    toggleBtn.setAttribute('aria-label', rolling ? 'Pause the credits' : 'Play the credits');
+    // The button shows Pause whenever the photos are moving, Play only after Pause
+    var moving = m !== 'paused';
+    toggleBtn.classList.toggle('is-paused', !moving);
+    toggleBtn.setAttribute('aria-label', moving ? 'Pause the credits' : 'Play the credits');
   }
 
   // ---------------------------------------------------------------------------
@@ -477,8 +475,8 @@
   }
 
   toggleBtn.addEventListener('click', function () {
-    if (R.mode === 'rolling') pauseAll();
-    else resumeAll();
+    if (R.mode === 'paused') resumeAll();
+    else pauseAll();
   });
 
   var SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar'];
@@ -653,11 +651,15 @@
       $$('[data-go="brain"]').forEach(function (b) { b.hidden = true; });
       return;
     }
+    // The drawing gently pulses to show it can be tapped, until the visitor
+    // picks a part (on the drawing or with the arrows)
+    function explored() { brainEl.classList.add('is-explored'); }
     $('[data-l-nav]').hidden = LOBES.length < 2;
-    $('[data-l-prev]').addEventListener('click', function () { showLobe(lobeIdx - 1); });
-    $('[data-l-next]').addEventListener('click', function () { showLobe(lobeIdx + 1); });
+    $('[data-l-prev]').addEventListener('click', function () { explored(); showLobe(lobeIdx - 1); });
+    $('[data-l-next]').addEventListener('click', function () { explored(); showLobe(lobeIdx + 1); });
     $$('[data-lobe]', brainEl).forEach(function (g) {
       g.addEventListener('click', function () {
+        explored();
         var id = g.getAttribute('data-lobe');
         LOBES.forEach(function (b, i) { if (b.id === id) showLobe(i); });
       });

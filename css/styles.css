@@ -19,7 +19,7 @@
   --icing: #E5478A;      /* pink icing lines on the brain drawing */
   --mid-brown: #5A3A28;  /* background of the credits and the Brain section */
 
-  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --serif: 'Gelasio', 'Fraunces', Georgia, 'Times New Roman', serif; /* Gelasio covers only J and j */
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --header-h: 56px;
@@ -451,7 +451,17 @@ button { font: inherit; color: inherit; }
   line-height: 1.05;
 }
 .roll__blurb { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--sand); }
-.roll__heading { margin-top: 64px; }
+/* Job titles: larger and bolder than the other small gold lines, so they stand out */
+.roll__heading {
+  margin-top: 64px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+/* Each part of "A / B" stays together, and wraps inside only if it is too long for the line */
+.roll__heading-part { display: inline-block; text-wrap: balance; }
 .roll__people li { margin-top: 24px; }
 .roll__name { display: block; font-family: var(--serif); font-size: 26px; line-height: 1.2; }
 .roll__role {
@@ -465,6 +475,7 @@ button { font: inherit; color: inherit; }
 }
 .roll__thanks { margin-top: 18px; font-family: var(--serif); font-size: 20px; line-height: 1.7; }
 .roll__affil { margin-top: 48px; font-size: 14px; line-height: 1.6; color: var(--sand); }
+.roll__affil-line { display: block; text-wrap: balance; }
 
 .recipe {
   margin-top: 56px;
@@ -702,6 +713,54 @@ button { font: inherit; color: inherit; }
 .map__hat-trim { fill: var(--cream); }
 @media (hover: hover) {
   .map__part:not(.is-on):hover .map__shape { fill: #E2B07A; }
+}
+
+/* Until the visitor picks a part, the other parts brighten in turn, like a wave,
+   so the drawing looks tappable. Stops once .is-explored is set. */
+.map__part[data-lobe="parietal"] { --wave: 0s; }
+.map__part[data-lobe="occipital"] { --wave: 0.35s; }
+.map__part[data-lobe="cerebellum"] { --wave: 0.7s; }
+.map__part[data-lobe="temporal"] { --wave: 1.05s; }
+.map__part[data-lobe="frontal"] { --wave: 1.4s; }
+.brain:not(.is-explored) .map__part:not(.is-on) .map__shape {
+  animation: lobe-wave 2.8s ease-in-out var(--wave, 0s) infinite;
+}
+@keyframes lobe-wave {
+  0%, 60%, 100% { fill: #D49A5B; }
+  30% { fill: #F0CB94; }
+}
+
+/* "Tap any part of the brain", with a pulsing dot */
+.map-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.map-hint__dot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.map-hint__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  animation: hint-ripple 1.8s ease-out infinite;
+}
+.brain.is-explored .map-hint__dot::after { animation: none; opacity: 0; }
+@keyframes hint-ripple {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(2.8); opacity: 0; }
 }
 
 /* The panel about the chosen part */
@@ -956,5 +1015,6 @@ button { font: inherit; color: inherit; }
 /* Visitors who ask their phone to reduce motion: nothing slides or fades */
 @media (prefers-reduced-motion: reduce) {
   .shot, .progress__fill, .switch__btn, .toast, .map__shape { transition: none !important; }
+  .map__shape, .map-hint__dot::after { animation: none !important; }
   .shot { transform: none; }
 }

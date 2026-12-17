@@ -23,7 +23,9 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap">
+  <!-- Only the letters J and j, from Gelasio: Fraunces draws them with a swash that reads oddly in names -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;1,400&text=Jj&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/content.js" defer></script>
   <script src="js/site.js" defer></script>
@@ -149,6 +151,9 @@
               <rect class="map__hat-trim" x="124" y="80" width="160" height="27" rx="13.5"/>
             </g>
           </svg>
+          <!-- Shows that the drawing can be tapped. Hidden from screen readers, like the drawing:
+               they use the arrow buttons instead. -->
+          <p class="map-hint" aria-hidden="true"><span class="map-hint__dot"></span><span data-text="brHint">Tap any part of the brain to look inside</span></p>
         </div>
 
         <div class="lobe">
