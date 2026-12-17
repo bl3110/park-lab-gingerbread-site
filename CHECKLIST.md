@@ -112,6 +112,7 @@ When the link is shared in Messages, WhatsApp or Slack, this photo shows with it
 | Page title and link-preview text | `index.html` (top of the file) |
 | The brain drawing | `index.html` (the `<svg class="map">` block) |
 | The pink of the brain's icing lines | `css/styles.css` (`--icing`, near the top) |
+| The size of the credits photo on phones | `css/styles.css` (`--panel-h`, in the Credits part) |
 | The background colour of the credits and the Brain section | `css/styles.css` (`--mid-brown`, near the top) |
 
 You can tune three settings in `js/content.js` under `credits`:

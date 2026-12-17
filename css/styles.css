@@ -24,8 +24,10 @@
 
   --header-h: 56px;
   --view-h: calc(100vh - var(--header-h));
-  /* Space under the last credit, so it clears the floating switch */
-  --roll-pad-b: 92px;
+  /* Gap under the floating switch on phones: 10px, or just clear of the iPhone home bar */
+  --switch-b: max(10px, calc(env(safe-area-inset-bottom, 0px) - 14px));
+  /* Space under the last credit, so it clears the floating switch (54px tall) */
+  --roll-pad-b: calc(var(--switch-b) + 68px);
   --focus: var(--red);
 }
 
@@ -180,7 +182,7 @@ button { font: inherit; color: inherit; }
 .switch {
   position: fixed;
   left: 50%;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  bottom: var(--switch-b);
   transform: translateX(-50%);
   z-index: 25;
   display: flex;
@@ -221,7 +223,7 @@ button { font: inherit; color: inherit; }
   position: relative;
   background: var(--mid-brown);
   color: var(--cream);
-  --panel-h: calc(var(--view-h) * 0.5);
+  --panel-h: calc(var(--view-h) * 0.41); /* photo height on phones: 41% of the screen below the header */
 }
 
 /* The photo and its caption stay pinned under the header while the names scroll */
@@ -727,7 +729,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Footer ---------- */
 
 .site-footer {
-  padding: 44px 24px calc(124px + env(safe-area-inset-bottom, 0px));
+  padding: 44px 24px calc(var(--switch-b) + 104px);
   background: var(--brown);
   color: var(--cream);
   text-align: center;
@@ -811,7 +813,7 @@ button { font: inherit; color: inherit; }
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--switch-b) + 72px);
   z-index: 40;
   padding: 10px 16px;
   border-radius: 999px;
