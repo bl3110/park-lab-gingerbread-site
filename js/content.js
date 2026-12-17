@@ -74,7 +74,7 @@ window.SITE_CONTENT = {
       rows: [
         { label: "Serves", value: "The whole department" },
         { label: "Prep time", value: "[N] weeks" },
-        { label: "Ingredients", value: "1 Park Lab, [N] bakers, gingerbread, icing, Rice Krispies, LEDs, 1 Raspberry Pi" },
+        { label: "Ingredients", value: "1 Park Lab, [N] bakers, gingerbread, pink Rice Krispies treats, icing, candy, pretzels, LEDs, 1 Raspberry Pi" },
       ],
     },
 
@@ -90,14 +90,13 @@ window.SITE_CONTENT = {
     //   position: optional. Which part of the photo to keep when it is cropped,
     //             e.g. "center top" when faces are near the top.
     photos: [
-      { src: "", alt: "", label: "The team", caption: "Park Lab and friends" },
-      { src: "", alt: "", entry: "02", caption: "First sketches" },
-      { src: "", alt: "", label: "Character Design", caption: "[Name]" },
-      { src: "", alt: "", entry: "02", caption: "First bake" },
-      { src: "", alt: "", label: "Raspberry Pi and AI", caption: "[Name] and [Name]" },
-      { src: "", alt: "", entry: "03", caption: "Icing the walls" },
-      { src: "", alt: "", entry: "03", caption: "Wiring the LEDs" },
-      { src: "", alt: "", entry: "04", caption: "The finished brain" },
+      { src: "images/credits/team-group.jpg", alt: "Most of the team, smiling around the work table.", label: "The team", caption: "Park Lab and friends", position: "10% center" },
+      { src: "images/notebook/02-sketch.jpg", alt: "The team standing around a table, planning the design.", entry: "02", caption: "Planning the design", position: "center 25%" },
+      { src: "images/notebook/02-first-bake.jpg", alt: "The first gingerbread pieces, cut to the shapes of the lobes and laid out as a brain.", entry: "02", caption: "The first bake" },
+      { src: "images/notebook/03-characters-in-designated-lobes.jpg", alt: "The gingerbread lobes with a character placed in each one.", entry: "03", caption: "A character for every lobe", position: "center 70%" },
+      { src: "images/notebook/04-interior-wall-assembly.jpg", alt: "Hands shaping pink Rice Krispies treats into walls on the gingerbread.", entry: "04", caption: "Building the inner walls" },
+      { src: "images/notebook/04-exterior-brain-walls.jpg", alt: "Pink squiggles on the outer wall, shaped like the folds of a brain.", entry: "04", caption: "Brain folds in pink", position: "center 65%" },
+      { src: "images/notebook/05-front-aerial-view.jpg", alt: "The finished gingerbread brain, seen from the front and above.", entry: "05", caption: "Santa's brain, finished" },
     ],
 
     secondsPerPhoto: 4.2, // how long each photo stays up
@@ -115,55 +114,69 @@ window.SITE_CONTENT = {
     // Each entry has an id (shown as "Entry 01"), a date, a title, a few
     // sentences, a "note to self" and any number of photos.
     // The first photo is the large one; the rest appear as thumbnails.
+    // Photos are cropped to fit; position works here as it does in the credits.
     entries: [
       {
         id: "01",
         date: "[Date]",
         title: "The team",
-        text: "[Who we are, and how a neurology lab ended up baking Santa's brain.]",
-        noteToSelf: "[one line]",
+        text: "Park Lab and friends from the Department of Neurology. We spend our days thinking about the brain, so this year we built one out of gingerbread: Santa's.",
+        noteToSelf: "More hands, more crumbs.",
         photos: [
-          { src: "", alt: "", caption: "[Group photo with the finished brain]" },
+          { src: "images/notebook/01-group.jpg", alt: "Team members seated at a long table, shaping characters and gingerbread pieces.", caption: "Hard at work on the assembly" },
         ],
       },
       {
         id: "02",
         date: "[Date]",
         title: "“Brain”storming",
-        text: "[Where the idea came from, how the sketches became templates, and what came out of the oven first.]",
-        noteToSelf: "[one line]",
+        text: "We gathered around the table to plan it out: one brain, five lobes and a scene in each. The first bake gave us every lobe in gingerbread. We laid the lights and the Raspberry Pi on top to plan the wiring, then set each piece on structural foam to hold it up.",
+        noteToSelf: "Plan the wiring before the icing.",
         photos: [
-          { src: "", alt: "", caption: "[Sketch]" },
-          { src: "", alt: "", caption: "[Sketch of the characters]" },
-          { src: "", alt: "", caption: "[Template]" },
-          { src: "", alt: "", caption: "[First bake]" },
+          { src: "images/notebook/02-sketch.jpg", alt: "The team standing around a table, planning the design.", caption: "Planning the design", position: "center 20%" },
+          { src: "images/notebook/02-first-bake.jpg", alt: "The first gingerbread pieces, cut to the shapes of the lobes and laid out as a brain.", caption: "The first bake" },
+          { src: "images/notebook/02-electronics.jpg", alt: "The gingerbread pieces with an LED strip, a Raspberry Pi and a breadboard laid on top.", caption: "Laying out the electronics" },
+          { src: "images/notebook/02-foam.jpg", alt: "The gingerbread pieces resting on blocks of green structural foam.", caption: "Up on structural foam" },
         ],
       },
       {
         id: "03",
         date: "[Date]",
-        title: "Assembly",
-        text: "[How it went together: the structural foam, the icing on the walls, the LEDs, and the Raspberry Pi that runs the AI chat.]",
-        noteToSelf: "[one line]",
+        title: "Characters and decorations",
+        text: "Every lobe got its own character, busy with what that part of the brain is known for. One plans at a desk, one reads with headphones on, one lies back with a cat in front of a big TV, one holds a yoga pose, and one takes on the climbing wall in the playroom.",
+        noteToSelf: "Every character needs a hobby.",
         photos: [
-          { src: "", alt: "", caption: "[Putting the gingerbread together]" },
-          { src: "", alt: "", caption: "[Structural foam]" },
-          { src: "", alt: "", caption: "[Icing the walls]" },
-          { src: "", alt: "", caption: "[Building the characters]" },
-          { src: "", alt: "", caption: "[Wiring the LEDs]" },
-          { src: "", alt: "", caption: "[Raspberry Pi and the AI chat]" },
+          { src: "images/notebook/03-characters-in-designated-lobes.jpg", alt: "The gingerbread lobes with a character placed in each one.", caption: "A character for every lobe", position: "center 70%" },
+          { src: "images/notebook/03-character-planning.jpg", alt: "A green character writing at a desk, with a to-do list and a candy cane.", caption: "Planning at the desk" },
+          { src: "images/notebook/03-character-reading.jpg", alt: "A character in headphones reading a book in front of a candy bookshelf.", caption: "Reading with headphones on" },
+          { src: "images/notebook/03-character-television.jpg", alt: "A character lying down next to a cat, watching a big TV.", caption: "TV time with the cat" },
+          { src: "images/notebook/03-character-workout.jpg", alt: "A white character in a yoga pose beside a yoga ball and two dumbbells.", caption: "Yoga, with weights nearby" },
         ],
       },
       {
         id: "04",
         date: "[Date]",
-        title: "The finished product",
-        text: "[The final submission, and a line for the judges.]",
-        noteToSelf: "[one line]",
+        title: "Walls",
+        text: "Pink Rice Krispies treats became the walls inside the brain, marking out each lobe. A gingerbread wall went up around the outside while the lobes filled up with decorations. Last came pink squiggles on the outer wall, to look like the folds of a real brain.",
+        noteToSelf: "Rice Krispies treats make excellent walls.",
         photos: [
-          { src: "", alt: "", caption: "[The whole brain]" },
-          { src: "", alt: "", caption: "[With the lights on]" },
-          { src: "", alt: "", caption: "[On display]" },
+          { src: "images/notebook/04-interior-wall-assembly.jpg", alt: "Hands shaping pink Rice Krispies treats into walls on the gingerbread.", caption: "Building the inner walls" },
+          { src: "images/notebook/04-interior-wall-start.jpg", alt: "The first pink Rice Krispies walls set between the lobes.", caption: "The first inner walls in place" },
+          { src: "images/notebook/04-interior-and-exterior-walls.jpg", alt: "The gingerbread outer wall around the pink Rice Krispies inner walls.", caption: "Inner and outer walls" },
+          { src: "images/notebook/04-interior-and-exterior-walls-filled.jpg", alt: "The same view, with more decorations in each lobe.", caption: "The lobes fill up" },
+          { src: "images/notebook/04-exterior-brain-walls.jpg", alt: "Pink squiggles on the outer wall, shaped like the folds of a brain.", caption: "Brain folds in pink" },
+        ],
+      },
+      {
+        id: "05",
+        date: "[Date]",
+        title: "The finished product",
+        text: "Santa's brain, finished: five lobes, each with its own scene and sign, behind pink walls folded like the real thing. Tap a part of the brain below to look inside. Thanks for stopping by!",
+        noteToSelf: "Next year: Santa's heart?",
+        photos: [
+          { src: "images/notebook/05-front-aerial-view.jpg", alt: "The finished gingerbread brain, seen from the front and above.", caption: "Santa's brain" },
+          { src: "images/notebook/05-aerial-view.jpg", alt: "The finished brain from directly above, with all five lobes and their signs.", caption: "From above" },
+          { src: "images/notebook/05-front-view.jpg", alt: "The finished brain from the front, with its pink folded outer walls.", caption: "At eye level" },
         ],
       },
     ],
@@ -186,9 +199,9 @@ window.SITE_CONTENT = {
         name: "Frontal lobe",
         job: "Planning and decision making",
         does: "Plans ahead, weighs up options and decides what to do next.",
-        scene: "A character at a desk with a to-do list, and a light bulb above their head.",
+        scene: "The office: a character at a desk with a to-do list and a light bulb.",
         photos: [
-          { src: "", alt: "", caption: "The desk and the to-do list" },
+          { src: "images/brain/frontal-1.jpg", alt: "The frontal lobe office: a character writing at a desk, with a to-do list, presents and a little tree.", caption: "The frontal lobe office" },
         ],
       },
       {
@@ -196,9 +209,9 @@ window.SITE_CONTENT = {
         name: "Parietal lobe",
         job: "Sensory integration",
         does: "Combines what the senses pick up, such as touch and where the body is in space.",
-        scene: "A play room with a ball pit and a slide.",
+        scene: "The playroom: a ball pit, a moss floor and a climbing wall, with a climber.",
         photos: [
-          { src: "", alt: "", caption: "The play room" },
+          { src: "images/brain/parietal-1.jpg", alt: "The parietal lobe playroom: a candy ball pit, a moss floor and a climbing wall.", caption: "The parietal lobe playroom" },
         ],
       },
       {
@@ -206,19 +219,19 @@ window.SITE_CONTENT = {
         name: "Occipital lobe",
         job: "Vision",
         does: "Makes sense of what the eyes see.",
-        scene: "A character lying down with a cat, watching television.",
+        scene: "The movie theater: a character lies back with a cat to watch the big screen.",
         photos: [
-          { src: "", alt: "", caption: "Watching television with the cat" },
+          { src: "images/brain/occipital-1.jpg", alt: "The occipital lobe movie theater: a character and a cat lying in front of a big screen.", caption: "The occipital lobe movie theater" },
         ],
       },
       {
         id: "temporal",
         name: "Temporal lobe",
         job: "Memory and language",
-        does: "Helps form memories and understand words.",
-        scene: "A character sitting with a book, next to a bookshelf.",
+        does: "Processes sound, understands language and helps form memories.",
+        scene: "The library: a character in headphones reads next to a bookshelf.",
         photos: [
-          { src: "", alt: "", caption: "The reading corner" },
+          { src: "images/brain/temporal-1.jpg", alt: "The temporal lobe library: a character in headphones reading on a red rug next to a bookshelf.", caption: "The temporal lobe library" },
         ],
       },
       {
@@ -226,9 +239,9 @@ window.SITE_CONTENT = {
         name: "Cerebellum",
         job: "Motor control",
         does: "Keeps movement smooth, balanced and well timed.",
-        scene: "A character in a yoga pose, surrounded by dumbbells and a yoga ball.",
+        scene: "The yoga studio: a character holds a pose beside a yoga ball and dumbbells.",
         photos: [
-          { src: "", alt: "", caption: "Yoga in the gym" },
+          { src: "images/brain/cerebellum-1.jpg", alt: "The cerebellum yoga studio: a character in a yoga pose, a yoga ball and two dumbbells.", caption: "The cerebellum yoga studio" },
         ],
       },
     ],

@@ -546,6 +546,13 @@
     return ph;
   }
 
+  // A cropped photo. A photo's `position` in content.js picks which part stays in view.
+  function croppedImg(p) {
+    var img = el('img', { src: p.src, alt: '', loading: 'lazy', decoding: 'async' });
+    if (p.position) img.style.objectPosition = p.position;
+    return img;
+  }
+
   // The large photo and the thumbnails under it, for a notebook entry or a part of the brain
   function photoBlock(album) {
     var photos = album.photos;
@@ -559,7 +566,7 @@
       on: { click: function () { openViewer(album, 0); } }
     }, [
       p0.src
-        ? el('img', { src: p0.src, alt: '', loading: 'lazy', decoding: 'async' })
+        ? croppedImg(p0)
         : placeholder('main', null, '[Photo] ' + album.title, 56),
       n > 1 ? el('span', { class: 'entry__count' }, [icon('stack', 12), n + ' photos']) : null
     ])];
@@ -576,7 +583,7 @@
         on: { click: function () { openViewer(album, k); } }
       }, [
         p.src
-          ? el('img', { src: p.src, alt: '', loading: 'lazy', decoding: 'async' })
+          ? croppedImg(p)
           : placeholder('thumb', LIGHT_TONES[(album.seed + k) % LIGHT_TONES.length], '', 0)
       ]);
     });
